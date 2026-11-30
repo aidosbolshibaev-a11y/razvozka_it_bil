@@ -44,7 +44,7 @@ p, h1, h2, h3, a, li { overflow-wrap: anywhere; }
 /* Decorative local asset, shared with the parent page. */
 body {
   min-height: 100vh;
-  background-image: linear-gradient(rgb(238 242 246 / 42%), rgb(238 242 246 / 42%)), url("assets/burabay-road.png");
+  background-image: linear-gradient(rgb(238 242 246 / 42%), rgb(238 242 246 / 42%)), url("images/burabay-road.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
