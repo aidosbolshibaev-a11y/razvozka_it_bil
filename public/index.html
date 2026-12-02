@@ -7,7 +7,7 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-/* Токены шага 1: применяются к блокам на следующих шагах. */
+/* Общие токены Material Design 3 и размеры существующей компоновки. */
 @theme static {
   --color-primary: #42CEF5;
   --color-dark-primary: #82DFFF;
@@ -61,6 +61,28 @@
   --color-dark-gradient-end: #78E5CF;
   --color-on-gradient: #003543;
   --color-dark-on-gradient: #003543;
+  --color-scene-overlay: #F5FAFC7A;
+  --color-dark-scene-overlay: #10191D9E;
+  --color-logo-surface: #FFFFFF;
+  --background-image-scene: linear-gradient(var(--color-scene-overlay), var(--color-scene-overlay)), url("images/burabay-road.png");
+  --text-brand: 15px;
+  --text-brand--line-height: 1.3;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.5;
+  --text-overline: 11px;
+  --text-overline--line-height: inherit;
+  --text-nav: 13px;
+  --text-nav--line-height: inherit;
+  --text-heading-fluid: clamp(22px, 3vw, 32px);
+  --text-heading-fluid--line-height: 1.15;
+  --text-body-large: 17px;
+  --text-body-large--line-height: 1.65;
+  --tracking-brand: .06em;
+  --tracking-number: .08em;
+  --tracking-heading: -.025em;
+  --tracking-section: -.02em;
+  --tracking-kicker: .14em;
+  --leading-page: 1.45;
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-display: 2.25rem;
   --text-display--line-height: 2.75rem;
@@ -91,6 +113,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --color-scene-overlay: var(--color-dark-scene-overlay);
     --color-primary: var(--color-dark-primary);
     --color-on-primary: var(--color-dark-on-primary);
     --color-primary-container: var(--color-dark-primary-container);
@@ -124,12 +147,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--c:#fff;--t:#1c1f26;--m:#6b7280;--a:#1f6feb;--b:#d9dce2;--e:#c62828;--ok:#1b7f3b;--w:#fff4d6;--scene-overlay:rgba(245,246,248,.48)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161a;--c:#1e2127;--t:#eceef2;--m:#9aa1ad;--a:#5b9dff;--b:#343942;--e:#ff6b6b;--ok:#4cc27a;--w:#3a3115;--scene-overlay:rgba(20,22,26,.62)}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.lang{display:flex;gap:6px;flex:none}.lang button{padding:7px 11px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;font-size:14px;cursor:pointer}
-.lang button.on{background:var(--a);color:#fff;border-color:var(--a)}
-h1{font-size:22px;margin:8px 0 4px}h2{font-size:17px;margin:0 0 10px}
+h2{font-size:17px;margin:0 0 10px}
 .card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin:12px 0}
 .card.due{background:var(--w);border-color:#e0b000}
 .intro ol{margin:6px 0 0;padding-left:20px}.intro li{margin:5px 0}
@@ -139,32 +157,29 @@ select,input{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:8px;font-size:15px;cursor:pointer}
 .seg button.on{background:var(--a);color:#fff;border-color:var(--a)}
 .go{width:100%;margin-top:18px;padding:13px;font-size:16px;font-weight:600;border:0;border-radius:8px;background:var(--a);color:#fff;cursor:pointer}
-.go:disabled{opacity:.5}.m{color:var(--m);font-size:14px}.err{color:var(--e);margin-top:10px}.ok{color:var(--ok);margin-top:10px}
+.go:disabled{opacity:.5}.m:not([data-i="sub"]){color:var(--m);font-size:14px}.err{color:var(--e);margin-top:10px}.ok{color:var(--ok);margin-top:10px}
 .price{margin-top:8px;font-weight:600}
 .ph{display:flex}.ph span{padding:11px 10px;border:1px solid var(--b);border-right:0;border-radius:8px 0 0 8px;background:var(--c);color:var(--m);font-size:16px}
 .ph input{flex:1;min-width:0;width:auto;border-radius:0 8px 8px 0}
 .sm{padding:8px 12px;font-size:14px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:8px;cursor:pointer;margin:8px 6px 0 0}
 .wrap{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;font-size:13px;min-width:100%}
 th,td{border:1px solid var(--b);padding:5px 7px;text-align:left;white-space:nowrap}th{background:var(--bg)}
-/* Generated Burabay-inspired scenery is decorative; forms stay on opaque cards. */
-body{min-height:100vh;background-image:linear-gradient(var(--scene-overlay),var(--scene-overlay)),url("images/burabay-road.png");background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
-.top{padding:16px;background:var(--c);border:1px solid var(--b);border-radius:12px;margin-bottom:16px}
 main>p{padding:12px 16px;background:var(--c);border-radius:12px}
 main>p a{color:var(--a)}
-</style><link rel="stylesheet" href="location-picker.css"><link rel="stylesheet" href="parent-layout.css"><script src="parent-navigation.js" defer></script><script src="info-carousel.js" defer></script><script src="trip-catalog.js"></script></head><body><div class="parent-shell">
-<aside class="parent-sidebar" aria-label="Навигация родителя">
-  <div class="parent-brand"><img class="parent-brand-mark" src="images/bil.webp" alt="Логотип Burabay IT BIL" data-alt="logoAlt" width="60" height="44"><div><strong>BURABAY IT BIL</strong><small data-i="parentCabinet"></small></div></div>
-  <nav class="parent-nav" aria-label="Разделы сайта">
-    <a href="#info" data-parent-route="info" aria-controls="info"><span class="nav-number" aria-hidden="true">01</span><span data-i="navInfo"></span></a>
-    <a href="#form" data-parent-route="form" aria-controls="form"><span class="nav-number" aria-hidden="true">02</span><span data-i="navNew"></span></a>
-    <a href="#mine" data-parent-route="mine" aria-controls="mine"><span class="nav-number" aria-hidden="true">03</span><span data-i="navMine"></span></a>
+</style><link rel="stylesheet" href="location-picker.css"><link rel="stylesheet" href="parent-layout.css"><script src="parent-navigation.js" defer></script><script src="info-carousel.js" defer></script><script src="trip-catalog.js"></script></head><body class="m-0 min-h-screen box-border bg-surface bg-scene bg-center bg-cover bg-no-repeat bg-fixed font-sans text-body leading-page text-on-surface"><div class="parent-shell grid grid-cols-[minmax(0,1fr)] items-start gap-[18px] max-w-[1240px] mx-auto pt-4 px-3 pb-9 min-[801px]:grid-cols-[260px_minmax(0,1fr)] min-[801px]:gap-7 min-[801px]:pt-7 min-[801px]:px-6 min-[801px]:pb-14 box-border [&_*]:box-border">
+<aside class="parent-sidebar static flex flex-col gap-[18px] min-h-0 p-[18px] border border-solid border-outline rounded-md3-16 bg-surface-container text-on-surface shadow-md3-2 min-[801px]:sticky min-[801px]:top-7 min-[801px]:gap-8 min-[801px]:min-h-[calc(100vh-56px)] min-[801px]:py-7 min-[801px]:px-5 min-[801px]:rounded-md3-28" aria-label="Навигация родителя">
+  <div class="parent-brand flex items-center gap-3"><img class="parent-brand-mark block flex-none w-[60px] h-11 object-contain bg-logo-surface rounded-md3-8 p-[3px]" src="images/bil.webp" alt="Логотип Burabay IT BIL" data-alt="logoAlt" width="60" height="44"><div><strong class="block text-brand tracking-brand">BURABAY IT BIL</strong><small class="block mt-[3px] text-on-surface-variant text-caption min-[801px]:mt-[6px]" data-i="parentCabinet"></small></div></div>
+  <nav class="parent-nav flex flex-row flex-wrap gap-2 min-[801px]:flex-col min-[801px]:flex-nowrap min-[801px]:gap-[10px]" aria-label="Разделы сайта">
+    <a class="flex items-center flex-[1_1_90px] justify-center gap-[6px] min-h-12 py-[10px] px-2 rounded-md3-12 text-on-surface no-underline font-semibold text-nav text-center hover:bg-primary-container hover:text-on-primary-container aria-[current=page]:bg-linear-to-r/srgb aria-[current=page]:from-gradient-start aria-[current=page]:to-gradient-end aria-[current=page]:text-on-gradient aria-[current=page]:shadow-md3-1 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px] min-[801px]:flex-[0_1_auto] min-[801px]:justify-start min-[801px]:gap-3 min-[801px]:min-h-[54px] min-[801px]:py-[13px] min-[801px]:px-[14px] min-[801px]:text-body min-[801px]:leading-page min-[801px]:text-left" href="#info" data-parent-route="info" aria-controls="info"><span class="nav-number hidden text-overline tracking-number min-[801px]:inline" aria-hidden="true">01</span><span data-i="navInfo"></span></a>
+    <a class="flex items-center flex-[1_1_90px] justify-center gap-[6px] min-h-12 py-[10px] px-2 rounded-md3-12 text-on-surface no-underline font-semibold text-nav text-center hover:bg-primary-container hover:text-on-primary-container aria-[current=page]:bg-linear-to-r/srgb aria-[current=page]:from-gradient-start aria-[current=page]:to-gradient-end aria-[current=page]:text-on-gradient aria-[current=page]:shadow-md3-1 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px] min-[801px]:flex-[0_1_auto] min-[801px]:justify-start min-[801px]:gap-3 min-[801px]:min-h-[54px] min-[801px]:py-[13px] min-[801px]:px-[14px] min-[801px]:text-body min-[801px]:leading-page min-[801px]:text-left" href="#form" data-parent-route="form" aria-controls="form"><span class="nav-number hidden text-overline tracking-number min-[801px]:inline" aria-hidden="true">02</span><span data-i="navNew"></span></a>
+    <a class="flex items-center flex-[1_1_90px] justify-center gap-[6px] min-h-12 py-[10px] px-2 rounded-md3-12 text-on-surface no-underline font-semibold text-nav text-center hover:bg-primary-container hover:text-on-primary-container aria-[current=page]:bg-linear-to-r/srgb aria-[current=page]:from-gradient-start aria-[current=page]:to-gradient-end aria-[current=page]:text-on-gradient aria-[current=page]:shadow-md3-1 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px] min-[801px]:flex-[0_1_auto] min-[801px]:justify-start min-[801px]:gap-3 min-[801px]:min-h-[54px] min-[801px]:py-[13px] min-[801px]:px-[14px] min-[801px]:text-body min-[801px]:leading-page min-[801px]:text-left" href="#mine" data-parent-route="mine" aria-controls="mine"><span class="nav-number hidden text-overline tracking-number min-[801px]:inline" aria-hidden="true">03</span><span data-i="navMine"></span></a>
   </nav>
-  <footer class="parent-sidebar-footer"><p>Щучинск ↔ Астана</p><a href="organizer.html" data-i="organizerCabinet"></a></footer>
+  <footer class="parent-sidebar-footer mt-auto flex flex-wrap items-center justify-between gap-2 pt-3 border-0 border-t border-solid border-outline text-nav text-on-surface-variant min-[801px]:block min-[801px]:pt-5"><p class="m-0 min-[801px]:mb-[10px]">Щучинск ↔ Астана</p><a class="inline-flex items-center min-h-11 text-on-surface underline-offset-4 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" href="organizer.html" data-i="organizerCabinet"></a></footer>
 </aside>
-<main id="parent-main">
-<header class="top">
-<div><h1 id="h1">Развозка Burabay IT BIL</h1><div class="m" data-i="sub"></div></div>
-<div class="lang" id="lang"><button data-v="kz">Қаз</button><button data-v="ru">Рус</button></div>
+<main id="parent-main" class="min-w-0 max-w-none m-0 p-0">
+<header class="top flex justify-between items-start flex-wrap gap-4 mt-0 mx-0 mb-[18px] py-5 px-[18px] border border-solid border-outline rounded-md3-16 bg-surface text-on-surface shadow-md3-1 min-[801px]:items-center min-[801px]:flex-nowrap min-[801px]:mb-6 min-[801px]:py-6 min-[801px]:px-7 min-[801px]:rounded-md3-28">
+<div><h1 id="h1" class="mt-0 mx-0 mb-2 text-heading-fluid tracking-heading font-bold">Развозка Burabay IT BIL</h1><div class="m text-label leading-page text-on-surface-variant" data-i="sub"></div></div>
+<div class="lang flex gap-[6px] flex-none" id="lang"><button class="min-w-11 min-h-11 py-[7px] px-[11px] border border-solid border-outline bg-surface text-on-surface rounded-md3-8 text-label leading-[normal] cursor-pointer [&.on]:bg-primary [&.on]:text-on-primary [&.on]:border-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" data-v="kz">Қаз</button><button class="min-w-11 min-h-11 py-[7px] px-[11px] border border-solid border-outline bg-surface text-on-surface rounded-md3-8 text-label leading-[normal] cursor-pointer [&.on]:bg-primary [&.on]:text-on-primary [&.on]:border-primary hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" data-v="ru">Рус</button></div>
 </header>
 
 <p id="parent-feedback" class="parent-feedback" role="status" aria-live="polite" hidden></p>
