@@ -47,6 +47,8 @@
   --color-dark-success-container: #074F23;
   --color-on-success-container: #002109;
   --color-dark-on-success-container: #B6F2BE;
+  --color-deadline: #9A4500;
+  --color-dark-deadline: #FFB780;
   --color-warning: #755600;
   --color-dark-warning: #EDC34A;
   --color-on-warning: #FFFFFF;
@@ -146,6 +148,7 @@
     --color-on-success: var(--color-dark-on-success);
     --color-success-container: var(--color-dark-success-container);
     --color-on-success-container: var(--color-dark-on-success-container);
+    --color-deadline: var(--color-dark-deadline);
     --color-warning: var(--color-dark-warning);
     --color-on-warning: var(--color-dark-on-warning);
     --color-warning-container: var(--color-dark-warning-container);
@@ -233,7 +236,11 @@
 <p id="catalog-status" class="m text-label leading-page font-normal text-on-surface-variant" role="status" aria-live="polite"></p><button type="button" id="catalog-refresh" class="sm py-2 px-3 mt-2 mr-[6px] mb-0 ml-0 min-w-11 min-h-11 font-control text-label leading-control font-normal border border-solid border-outline rounded-md3-8 bg-surface-container text-on-surface cursor-pointer enabled:hover:bg-primary-container enabled:hover:text-on-primary-container disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px] transition-[translate,filter,box-shadow] duration-150 ease-out motion-reduce:transition-none enabled:active:translate-y-px enabled:active:brightness-95 motion-reduce:enabled:active:translate-y-0 disabled:bg-surface-container disabled:text-on-surface-variant" data-i="catalogRefresh"></button>
 <label for="date" data-i="lDate" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><input id="date" type="date" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]">
 <label for="time" data-i="lTime" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><select id="time" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"></select>
-<p id="trip-deadline" class="parent-deadline py-[14px] px-4 my-[18px] mx-0 border border-solid border-outline rounded-md3-12 bg-warning-container text-on-warning-container text-label font-semibold leading-description" role="status" aria-live="polite"></p>
+<p id="trip-deadline" class="parent-deadline my-[18px] mx-0 text-deadline text-label font-semibold leading-description">
+  <span id="deadline-countdown" class="block tabular-nums" aria-live="off"></span>
+  <span id="deadline-absolute" class="block font-normal"></span>
+  <span id="deadline-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+</p>
 <div id="carBox">
 <label for="pt" data-i="lTo" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label>
 <select id="pt" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"></select>
@@ -283,6 +290,7 @@
 </main></div>
 <script src="config.js"></script>
 <script src="location-picker.js"></script>
+<script src="deadline-countdown.js"></script>
 <script>
 //PURE-START
 const TZ=5, WA_DEFAULT="";
@@ -315,7 +323,7 @@ function waText(rows){
 }
 //PURE-END
 const L={
-ru:{logoAlt:"Логотип Burabay IT BIL",lClassLetter:"Буква класса",carouselTitle:"Подсказки по записи",driverTitle:"Ваш водитель",driverPhone:"Телефон: ",driverKaspi:"Kaspi для оплаты развозки: ",driverPending:"Водитель появится здесь после публикации организатором.",guideExample:"Пример экрана",guideFictional:"Учебный пример, не форма для ввода. Данные вымышлены.",guideAddressStep:"Затем откройте карту",guideAddressConfirm:"После выбора здания нажмите «Подтвердить метку у здания» на карте.",guideMineStep:"После поиска рядом с записью:",guidePinMasked:"PIN скрыт",guideOpenForm:"Перейти в «Новую запись» →",guideOpenMine:"Перейти в «Мои записи» →",lFromCity:"Откуда",lToCity:"Куда",catalogRefresh:"Обновить точки и время",catalogLoading:"Загружаем точки и время…",catalogReady:"Варианты обновлены.",catalogError:"Не удалось загрузить варианты. Повторите обновление; если ошибка остаётся, сообщите организатору о миграции 0005.",eCities:"Выберите два разных города.",ownAstana:"Свой адрес по метке доступен только в Астане. Для Щучинска выберите общую точку.",parentCabinet:"Кабинет родителя",navInfo:"Инфо",navNew:"Новая запись",navMine:"Мои записи",organizerCabinet:"Кабинет организатора ↗",infoKicker:"Спокойная поездка начинается здесь",infoTitle:"Всё о развозке",infoPurpose:"Запись детей на поездки между Щучинском и Астаной. Выберите рейс, укажите ребёнка и точку доставки — организатор получит вашу запись. Здесь же можно посмотреть, изменить или отменить её.",infoAddressTitle:"Как выбрать адрес",infoAddress:"Общую точку выберите из списка. Для своего адреса откройте карту, приблизьте нужное здание и подтвердите метку у входа. После перемещения карты подтвердите её снова. Метка показывает выбранное вами место; проверьте его внимательно. При необходимости добавьте подъезд или ориентир.",infoMineTitle:"Где посмотреть и изменить запись",infoMine:"Откройте «Мои записи», введите тот же телефон и PIN и нажмите «Найти мои записи». До дедлайна доступны «Изменить» и «Отменить запись». Изменение откроет заполненную форму; отмену нужно подтвердить повторным нажатием.",infoDeadlineTitle:"До какого времени записаться",infoDeadline:"По умолчанию запись, изменение и отмена закрываются за 24 часа до выезда машины по времени Астаны. Организатор может изменить дедлайн конкретного рейса. Точная дата и время закрытия показаны в «Новой записи» после выбора даты и времени рейса. После закрытия выберите следующий рейс или свяжитесь с организатором.",infoPinTitle:"Телефон и PIN",infoPin:"При первой записи придумайте PIN из четырёх цифр и запомните его. Для просмотра своих записей используйте тот же телефон и PIN. Не отправляйте PIN в сообщениях. После обновления страницы свои записи нужно найти заново.",infoContactTitle:"Связь с организатором",infoContact:"По вопросам поездки, адресу доставки или записи после дедлайна обратитесь к организатору. WhatsApp откроет чат; сообщение отправляете вы сами.",contactWhatsApp:"Написать в WhatsApp ↗",contactCall:"Позвонить",formDescription:"Выберите поездку, укажите точку доставки и данные ребёнка. Для просмотра и изменения записи понадобится указанный телефон и PIN.",mineDescription:"Найдите записи по телефону родителя и PIN, которые использовали при оформлении. Доступные изменения и отмена показаны рядом с каждой записью.",deadlineUntil:"Записаться, изменить или отменить до: ",deadlineZone:" (время Астаны)",deadlineSelect:"Выберите дату и время — здесь появится срок записи.",deadlineClosed:"Приём изменений закрыт. Дедлайн: ",locationHint:"Выберите здание на карте. Подтвердите метку у нужного входа; улицу вручную вводить не требуется.",locationLoad:"Открыть / обновить карту",locationIn:"Масштаб +",locationOut:"Масштаб −",locationWest:"Запад",locationEast:"Восток",locationNorth:"Север",locationSouth:"Юг",locationConfirm:"Подтвердить метку у здания",locationKeyboard:"Можно нажать на здание, перетащить карту или двигать её стрелками клавиатуры. + и − меняют масштаб. Красный крест — будущая точка доставки.",locationNote:"Подъезд или ориентир (необязательно)",eLocation:"Приблизьте здание на карте и подтвердите метку.",archive:"Архивная запись: изменения закрыты",lPin:"PIN-код (4 цифры)",pinHint:"Придумайте и запомните его: он нужен, чтобы изменить или отменить запись",find:"Найти мои записи",phPin:"••••",eAuth:"Введите телефон и PIN-код",ePin:"PIN-код должен состоять из 4 цифр",ePinWrong:"Неверный PIN-код",eLocked:"Слишком много неверных попыток. Повторите через 15 минут",none:"Записей не найдено",eNet:"Нет связи с сервером. Повторите позже",sub:"Запись ребёнка на машину",introH:"Как пользоваться сайтом",
+ru:{countdownUntil:"До записи осталось: ",countdownAbsolute:"Закрытие записи: ",countdownClosed:"Запись закрыта",countdownZone:" (Астана)",logoAlt:"Логотип Burabay IT BIL",lClassLetter:"Буква класса",carouselTitle:"Подсказки по записи",driverTitle:"Ваш водитель",driverPhone:"Телефон: ",driverKaspi:"Kaspi для оплаты развозки: ",driverPending:"Водитель появится здесь после публикации организатором.",guideExample:"Пример экрана",guideFictional:"Учебный пример, не форма для ввода. Данные вымышлены.",guideAddressStep:"Затем откройте карту",guideAddressConfirm:"После выбора здания нажмите «Подтвердить метку у здания» на карте.",guideMineStep:"После поиска рядом с записью:",guidePinMasked:"PIN скрыт",guideOpenForm:"Перейти в «Новую запись» →",guideOpenMine:"Перейти в «Мои записи» →",lFromCity:"Откуда",lToCity:"Куда",catalogRefresh:"Обновить точки и время",catalogLoading:"Загружаем точки и время…",catalogReady:"Варианты обновлены.",catalogError:"Не удалось загрузить варианты. Повторите обновление; если ошибка остаётся, сообщите организатору о миграции 0005.",eCities:"Выберите два разных города.",ownAstana:"Свой адрес по метке доступен только в Астане. Для Щучинска выберите общую точку.",parentCabinet:"Кабинет родителя",navInfo:"Инфо",navNew:"Новая запись",navMine:"Мои записи",organizerCabinet:"Кабинет организатора ↗",infoKicker:"Спокойная поездка начинается здесь",infoTitle:"Всё о развозке",infoPurpose:"Запись детей на поездки между Щучинском и Астаной. Выберите рейс, укажите ребёнка и точку доставки — организатор получит вашу запись. Здесь же можно посмотреть, изменить или отменить её.",infoAddressTitle:"Как выбрать адрес",infoAddress:"Общую точку выберите из списка. Для своего адреса откройте карту, приблизьте нужное здание и подтвердите метку у входа. После перемещения карты подтвердите её снова. Метка показывает выбранное вами место; проверьте его внимательно. При необходимости добавьте подъезд или ориентир.",infoMineTitle:"Где посмотреть и изменить запись",infoMine:"Откройте «Мои записи», введите тот же телефон и PIN и нажмите «Найти мои записи». До дедлайна доступны «Изменить» и «Отменить запись». Изменение откроет заполненную форму; отмену нужно подтвердить повторным нажатием.",infoDeadlineTitle:"До какого времени записаться",infoDeadline:"По умолчанию запись, изменение и отмена закрываются за 24 часа до выезда машины по времени Астаны. Организатор может изменить дедлайн конкретного рейса. Точная дата и время закрытия показаны в «Новой записи» после выбора даты и времени рейса. После закрытия выберите следующий рейс или свяжитесь с организатором.",infoPinTitle:"Телефон и PIN",infoPin:"При первой записи придумайте PIN из четырёх цифр и запомните его. Для просмотра своих записей используйте тот же телефон и PIN. Не отправляйте PIN в сообщениях. После обновления страницы свои записи нужно найти заново.",infoContactTitle:"Связь с организатором",infoContact:"По вопросам поездки, адресу доставки или записи после дедлайна обратитесь к организатору. WhatsApp откроет чат; сообщение отправляете вы сами.",contactWhatsApp:"Написать в WhatsApp ↗",contactCall:"Позвонить",formDescription:"Выберите поездку, укажите точку доставки и данные ребёнка. Для просмотра и изменения записи понадобится указанный телефон и PIN.",mineDescription:"Найдите записи по телефону родителя и PIN, которые использовали при оформлении. Доступные изменения и отмена показаны рядом с каждой записью.",deadlineUntil:"Записаться, изменить или отменить до: ",deadlineZone:" (время Астаны)",deadlineSelect:"Выберите дату и время — здесь появится срок записи.",deadlineClosed:"Приём изменений закрыт. Дедлайн: ",locationHint:"Выберите здание на карте. Подтвердите метку у нужного входа; улицу вручную вводить не требуется.",locationLoad:"Открыть / обновить карту",locationIn:"Масштаб +",locationOut:"Масштаб −",locationWest:"Запад",locationEast:"Восток",locationNorth:"Север",locationSouth:"Юг",locationConfirm:"Подтвердить метку у здания",locationKeyboard:"Можно нажать на здание, перетащить карту или двигать её стрелками клавиатуры. + и − меняют масштаб. Красный крест — будущая точка доставки.",locationNote:"Подъезд или ориентир (необязательно)",eLocation:"Приблизьте здание на карте и подтвердите метку.",archive:"Архивная запись: изменения закрыты",lPin:"PIN-код (4 цифры)",pinHint:"Придумайте и запомните его: он нужен, чтобы изменить или отменить запись",find:"Найти мои записи",phPin:"••••",eAuth:"Введите телефон и PIN-код",ePin:"PIN-код должен состоять из 4 цифр",ePinWrong:"Неверный PIN-код",eLocked:"Слишком много неверных попыток. Повторите через 15 минут",none:"Записей не найдено",eNet:"Нет связи с сервером. Повторите позже",sub:"Запись ребёнка на машину",introH:"Как пользоваться сайтом",
 i1:"Выберите направление, дату и время выезда машины.",
 i2:"Выберите общую точку ({p1} тг) или подтвердите свою точку доставки на карте ({p2} тг).",
 i3:"Впишите ФИО ребёнка, класс и контактный номер родителя, нажмите «Записать».",
@@ -332,7 +340,7 @@ eAddr:"Укажите адрес",eDb:"Сервис записи недосту�
 eExp:"Срок изменения этой записи истёк",eSave:"Не удалось сохранить: ",done:"Готово! ",changed:"Запись изменена: ",at:" в ",
 mineH:"Мои записи",mineNote:"Изменить или отменить запись можно до её дедлайна. После дедлайна список уже сформирован — обратитесь к организатору.",
 edit:"Изменить",cancel:"Отменить запись",sure:"Точно отменить?",locked:"🔒 Приём изменений закрыт (дедлайн ",title:"Развозка Burabay IT BIL"},
-kz:{logoAlt:"Burabay IT BIL логотипі",lClassLetter:"Сынып әрпі",carouselTitle:"Жазылуға арналған кеңестер",driverTitle:"Сіздің жүргізушіңіз",driverPhone:"Телефон: ",driverKaspi:"Тасымал төлеміне арналған Kaspi: ",driverPending:"Ұйымдастырушы жариялағаннан кейін жүргізуші осында көрсетіледі.",guideExample:"Экран үлгісі",guideFictional:"Бұл — оқу үлгісі, толтыру формасы емес. Деректер ойдан шығарылған.",guideAddressStep:"Содан кейін картаны ашыңыз",guideAddressConfirm:"Ғимаратты таңдаған соң картадағы «Ғимарат жанындағы нүктені растау» түймесін басыңыз.",guideMineStep:"Іздеуден кейін жазбаның жанында:",guidePinMasked:"PIN жасырылған",guideOpenForm:"«Жаңа жазба» бөліміне өту →",guideOpenMine:"«Менің жазбаларым» бөліміне өту →",lFromCity:"Қайдан",lToCity:"Қайда",catalogRefresh:"Нүктелер мен уақытты жаңарту",catalogLoading:"Нүктелер мен уақыт жүктелуде…",catalogReady:"Нұсқалар жаңартылды.",catalogError:"Нұсқалар жүктелмеді. Қайта жаңартыңыз; қате қайталанса, ұйымдастырушыға 0005 миграциясы туралы хабарлаңыз.",eCities:"Екі түрлі қаланы таңдаңыз.",ownAstana:"Картадағы өз мекенжайы тек Астанада қолжетімді. Щучинск үшін ортақ нүктені таңдаңыз.",parentCabinet:"Ата-ана кабинеті",navInfo:"Ақпарат",navNew:"Жаңа жазба",navMine:"Менің жазбаларым",organizerCabinet:"Ұйымдастырушы кабинеті ↗",infoKicker:"Жайлы сапар осы жерден басталады",infoTitle:"Тасымалдау туралы",infoPurpose:"Балаларды Щучинск пен Астана арасындағы сапарларға жазу. Рейсті таңдап, баланың деректерін және жеткізу нүктесін көрсетіңіз — ұйымдастырушы жазбаны алады. Жазбаны осы жерден көруге, өзгертуге немесе болдырмауға болады.",infoAddressTitle:"Мекенжайды қалай таңдау керек",infoAddress:"Ортақ нүктені тізімнен таңдаңыз. Өз мекенжайыңыз үшін картаны ашып, ғимаратты жақындатыңыз және кіреберістегі белгіні растаңыз. Картаны жылжытқаннан кейін белгіні қайта растаңыз. Белгі сіз таңдаған орынды көрсетеді; мұқият тексеріңіз. Қажет болса, кіреберіс не бағдар қосыңыз.",infoMineTitle:"Жазбаны көру және өзгерту",infoMine:"«Менің жазбаларым» бөлімінде бұрынғы телефон мен PIN-ді енгізіп, «Жазбаларымды табу» түймесін басыңыз. Мерзімге дейін өзгерту және болдырмау қолжетімді. Өзгерту толтырылған нысанды ашады; болдырмау үшін түймені қайта басып растау қажет.",infoDeadlineTitle:"Қай уақытқа дейін жазылуға болады",infoDeadline:"Қазір жазылу, өзгерту және болдырмау көліктің жүруіне 24 сағат қалғанда Астана уақытымен жабылады. Нақты мерзім «Жаңа жазба» бөлімінде рейстің күні мен уақытын таңдағаннан кейін көрсетіледі. Мерзім өткен соң келесі рейсті таңдаңыз немесе ұйымдастырушыға хабарласыңыз.",infoPinTitle:"Телефон және PIN",infoPin:"Алғашқы жазбада төрт саннан тұратын PIN ойлап тауып, есте сақтаңыз. Жазбаларды көру үшін сол телефон мен PIN-ді қолданыңыз. PIN-ді хабарламада жібермеңіз. Бет жаңарған соң жазбаларды қайта табу қажет.",infoContactTitle:"Ұйымдастырушымен байланыс",infoContact:"Сапар, жеткізу орны немесе мерзімнен кейінгі жазылу туралы ұйымдастырушыға хабарласыңыз. WhatsApp чатты ашады; хабарламаны өзіңіз жібересіз.",contactWhatsApp:"WhatsApp арқылы жазу ↗",contactCall:"Қоңырау шалу",formDescription:"Рейсті, жеткізу нүктесін және баланың деректерін көрсетіңіз. Жазбаны көру және өзгерту үшін осы телефон мен PIN қажет.",mineDescription:"Тіркеу кезінде қолданған ата-ананың телефоны мен PIN арқылы жазбаларды табыңыз. Әр жазбада қолжетімді өзгерістер мен болдырмау әрекеті көрсетіледі.",deadlineUntil:"Жазылу, өзгерту немесе болдырмау мерзімі: ",deadlineZone:" (Астана уақыты)",deadlineSelect:"Күн мен уақытты таңдаңыз — жазылу мерзімі осында көрсетіледі.",deadlineClosed:"Өзгерту мерзімі аяқталды. Мерзімі: ",locationHint:"Картадан ғимаратты таңдаңыз. Керекті кіреберістегі белгіні растаңыз; көшені қолмен жазу қажет емес.",locationLoad:"Картаны ашу / жаңарту",locationIn:"Масштаб +",locationOut:"Масштаб −",locationWest:"Батыс",locationEast:"Шығыс",locationNorth:"Солтүстік",locationSouth:"Оңтүстік",locationConfirm:"Ғимарат жанындағы белгіні растау",locationKeyboard:"Ғимаратты басыңыз, картаны жылжытыңыз немесе пернетақта бағыттауыштарын қолданыңыз. + және − масштабты өзгертеді. Қызыл белгі — жеткізу нүктесі.",locationNote:"Кіреберіс не бағдар (міндетті емес)",eLocation:"Картадағы ғимаратты жақындатып, белгіні растаңыз.",archive:"Мұрағаттағы жазба: өзгерту жабық",lPin:"PIN-код (4 сан)",pinHint:"Ойлап тауып, есте сақтаңыз: жазбаны өзгерту немесе болдырмау үшін қажет",find:"Жазбаларымды табу",phPin:"••••",eAuth:"Телефон мен PIN-кодты енгізіңіз",ePin:"PIN-код 4 саннан тұруы керек",ePinWrong:"PIN-код қате",eLocked:"Қате әрекет тым көп. 15 минуттан кейін қайталаңыз",none:"Жазбалар табылмады",eNet:"Серверге қосылу мүмкін болмады. Кейінірек қайталаңыз",sub:"Баланы көлікке жазу",introH:"Сайтты қалай пайдалану керек",
+kz:{countdownUntil:"Жазылуға қалған уақыт: ",countdownAbsolute:"Жазылудың жабылуы: ",countdownClosed:"Жазылу жабылды",countdownZone:" (Астана уақыты)",logoAlt:"Burabay IT BIL логотипі",lClassLetter:"Сынып әрпі",carouselTitle:"Жазылуға арналған кеңестер",driverTitle:"Сіздің жүргізушіңіз",driverPhone:"Телефон: ",driverKaspi:"Тасымал төлеміне арналған Kaspi: ",driverPending:"Ұйымдастырушы жариялағаннан кейін жүргізуші осында көрсетіледі.",guideExample:"Экран үлгісі",guideFictional:"Бұл — оқу үлгісі, толтыру формасы емес. Деректер ойдан шығарылған.",guideAddressStep:"Содан кейін картаны ашыңыз",guideAddressConfirm:"Ғимаратты таңдаған соң картадағы «Ғимарат жанындағы нүктені растау» түймесін басыңыз.",guideMineStep:"Іздеуден кейін жазбаның жанында:",guidePinMasked:"PIN жасырылған",guideOpenForm:"«Жаңа жазба» бөліміне өту →",guideOpenMine:"«Менің жазбаларым» бөліміне өту →",lFromCity:"Қайдан",lToCity:"Қайда",catalogRefresh:"Нүктелер мен уақытты жаңарту",catalogLoading:"Нүктелер мен уақыт жүктелуде…",catalogReady:"Нұсқалар жаңартылды.",catalogError:"Нұсқалар жүктелмеді. Қайта жаңартыңыз; қате қайталанса, ұйымдастырушыға 0005 миграциясы туралы хабарлаңыз.",eCities:"Екі түрлі қаланы таңдаңыз.",ownAstana:"Картадағы өз мекенжайы тек Астанада қолжетімді. Щучинск үшін ортақ нүктені таңдаңыз.",parentCabinet:"Ата-ана кабинеті",navInfo:"Ақпарат",navNew:"Жаңа жазба",navMine:"Менің жазбаларым",organizerCabinet:"Ұйымдастырушы кабинеті ↗",infoKicker:"Жайлы сапар осы жерден басталады",infoTitle:"Тасымалдау туралы",infoPurpose:"Балаларды Щучинск пен Астана арасындағы сапарларға жазу. Рейсті таңдап, баланың деректерін және жеткізу нүктесін көрсетіңіз — ұйымдастырушы жазбаны алады. Жазбаны осы жерден көруге, өзгертуге немесе болдырмауға болады.",infoAddressTitle:"Мекенжайды қалай таңдау керек",infoAddress:"Ортақ нүктені тізімнен таңдаңыз. Өз мекенжайыңыз үшін картаны ашып, ғимаратты жақындатыңыз және кіреберістегі белгіні растаңыз. Картаны жылжытқаннан кейін белгіні қайта растаңыз. Белгі сіз таңдаған орынды көрсетеді; мұқият тексеріңіз. Қажет болса, кіреберіс не бағдар қосыңыз.",infoMineTitle:"Жазбаны көру және өзгерту",infoMine:"«Менің жазбаларым» бөлімінде бұрынғы телефон мен PIN-ді енгізіп, «Жазбаларымды табу» түймесін басыңыз. Мерзімге дейін өзгерту және болдырмау қолжетімді. Өзгерту толтырылған нысанды ашады; болдырмау үшін түймені қайта басып растау қажет.",infoDeadlineTitle:"Қай уақытқа дейін жазылуға болады",infoDeadline:"Қазір жазылу, өзгерту және болдырмау көліктің жүруіне 24 сағат қалғанда Астана уақытымен жабылады. Нақты мерзім «Жаңа жазба» бөлімінде рейстің күні мен уақытын таңдағаннан кейін көрсетіледі. Мерзім өткен соң келесі рейсті таңдаңыз немесе ұйымдастырушыға хабарласыңыз.",infoPinTitle:"Телефон және PIN",infoPin:"Алғашқы жазбада төрт саннан тұратын PIN ойлап тауып, есте сақтаңыз. Жазбаларды көру үшін сол телефон мен PIN-ді қолданыңыз. PIN-ді хабарламада жібермеңіз. Бет жаңарған соң жазбаларды қайта табу қажет.",infoContactTitle:"Ұйымдастырушымен байланыс",infoContact:"Сапар, жеткізу орны немесе мерзімнен кейінгі жазылу туралы ұйымдастырушыға хабарласыңыз. WhatsApp чатты ашады; хабарламаны өзіңіз жібересіз.",contactWhatsApp:"WhatsApp арқылы жазу ↗",contactCall:"Қоңырау шалу",formDescription:"Рейсті, жеткізу нүктесін және баланың деректерін көрсетіңіз. Жазбаны көру және өзгерту үшін осы телефон мен PIN қажет.",mineDescription:"Тіркеу кезінде қолданған ата-ананың телефоны мен PIN арқылы жазбаларды табыңыз. Әр жазбада қолжетімді өзгерістер мен болдырмау әрекеті көрсетіледі.",deadlineUntil:"Жазылу, өзгерту немесе болдырмау мерзімі: ",deadlineZone:" (Астана уақыты)",deadlineSelect:"Күн мен уақытты таңдаңыз — жазылу мерзімі осында көрсетіледі.",deadlineClosed:"Өзгерту мерзімі аяқталды. Мерзімі: ",locationHint:"Картадан ғимаратты таңдаңыз. Керекті кіреберістегі белгіні растаңыз; көшені қолмен жазу қажет емес.",locationLoad:"Картаны ашу / жаңарту",locationIn:"Масштаб +",locationOut:"Масштаб −",locationWest:"Батыс",locationEast:"Шығыс",locationNorth:"Солтүстік",locationSouth:"Оңтүстік",locationConfirm:"Ғимарат жанындағы белгіні растау",locationKeyboard:"Ғимаратты басыңыз, картаны жылжытыңыз немесе пернетақта бағыттауыштарын қолданыңыз. + және − масштабты өзгертеді. Қызыл белгі — жеткізу нүктесі.",locationNote:"Кіреберіс не бағдар (міндетті емес)",eLocation:"Картадағы ғимаратты жақындатып, белгіні растаңыз.",archive:"Мұрағаттағы жазба: өзгерту жабық",lPin:"PIN-код (4 сан)",pinHint:"Ойлап тауып, есте сақтаңыз: жазбаны өзгерту немесе болдырмау үшін қажет",find:"Жазбаларымды табу",phPin:"••••",eAuth:"Телефон мен PIN-кодты енгізіңіз",ePin:"PIN-код 4 саннан тұруы керек",ePinWrong:"PIN-код қате",eLocked:"Қате әрекет тым көп. 15 минуттан кейін қайталаңыз",none:"Жазбалар табылмады",eNet:"Серверге қосылу мүмкін болмады. Кейінірек қайталаңыз",sub:"Баланы көлікке жазу",introH:"Сайтты қалай пайдалану керек",
 i1:"Бағытты, күнді және көліктің жүру уақытын таңдаңыз.",
 i2:"Ортақ нүктені ({p1} тг) немесе картада жеткізу орнын ({p2} тг) таңдаңыз.",
 i3:"Баланың аты-жөнін, сыныбын және ата-ананың байланыс нөмірін жазып, «Жазылу» түймесін басыңыз.",
@@ -369,10 +377,10 @@ function readDeadlines(raw){
  for(const key of Object.keys(DEADLINES))delete DEADLINES[key];Object.assign(DEADLINES,next);
 }
 async function loadCatalog(){
- if(catalogBusy||saving)return;catalogBusy=true;catalogLoaded=false;$("send").disabled=true;$("catalog-refresh").disabled=true;$("catalog-status").textContent=t("catalogLoading");
- try{const raw=await rpc("trip_catalog",{});readDeadlines(raw);const data=RazvozkaTripCatalog.parse(raw);CATALOG_POINTS=data.points;SLOTS=data.slots;catalogLoaded=true;fillPoints();fillDates();$("catalog-status").textContent=t("catalogReady");}
+ if(catalogBusy||saving)return;catalogBusy=true;catalogLoaded=false;$("send").disabled=true;$("catalog-refresh").disabled=true;$("catalog-status").textContent=t("catalogLoading");renderSelectedDeadline();
+ try{const raw=await rpc("trip_catalog",{});readDeadlines(raw);const data=RazvozkaTripCatalog.parse(raw);CATALOG_POINTS=data.points;SLOTS=data.slots;catalogLoaded=true;fillPoints();fillDates(true);$("catalog-status").textContent=t("catalogReady");}
  catch(e){$("catalog-status").textContent=t("catalogError");}
- finally{catalogBusy=false;$("send").disabled=!catalogLoaded;$("catalog-refresh").disabled=false;}
+ finally{catalogBusy=false;$("catalog-refresh").disabled=false;renderSelectedDeadline();}
 }
 
 const ptName=a=>{const i=POINTS.indexOf(a);return i>=0?PTL[lang][i]:a};
@@ -390,32 +398,59 @@ function applyLang(){
   fillPoints();
   $("catalog-status").textContent=t(catalogBusy?"catalogLoading":catalogLoaded?"catalogReady":"catalogError");
   $("formTitle").textContent=t(EDIT?"editRec":"newRec");$("send").textContent=t(EDIT?"saveEdit":"save");
-  locationPicker.language();price();fillTimes();renderMine();
+  locationPicker.language();price();fillTimes(true);renderMine();
 }
 function open(dateStr,time){return Date.now()<deadline(dateStr,st.tr,st.dir,time).getTime()}
-function fillDates(){
+function fillDates(preserveSelection=false){
   const el=$("date"),any=s=>SLOTS[st.dir][st.tr].some(x=>open(s,x));
   el.min=new Date(Date.now()+TZ*3600e3).toISOString().slice(0,10);
-  if(!el.value||!any(el.value)){
+  if(!el.value||(!preserveSelection&&!any(el.value))){
     const n=new Date(Date.now()+TZ*3600e3);
     for(let i=0;i<120;i++){const s=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+i)).toISOString().slice(0,10);if(any(s)){el.value=s;break}}
   }
-  fillTimes();
+  fillTimes(preserveSelection);
 }
-function fillTimes(){
+function fillTimes(preserveSelection=false){
+  preserveSelection=preserveSelection===true;
   const sel=$("time"),keep=sel.value;sel.innerHTML="";
   SLOTS[st.dir][st.tr].forEach(x=>{const ok=open($("date").value,x);const o=new Option(x+(ok?"":" — "+t("closed")),x);o.disabled=!ok;sel.add(o)});
-  const k=[...sel.options].find(o=>o.value===keep&&!o.disabled)||[...sel.options].find(o=>!o.disabled);if(k)sel.value=k.value;
+  const k=[...sel.options].find(o=>o.value===keep&&(preserveSelection||!o.disabled))||[...sel.options].find(o=>!o.disabled);if(k)sel.value=k.value;
   renderSelectedDeadline();
 }
-function renderSelectedDeadline(){
+function selectedDeadline(){
   const date=$("date").value,time=$("time").value;
-  if(!date||!time){$("trip-deadline").textContent=t("deadlineSelect");return}
-  const limit=deadline(date,"car",st.dir,time),stamp=new Date(limit.getTime()+TZ*3600e3);
-  if(!Number.isFinite(limit.getTime())){$("trip-deadline").textContent=t("deadlineSelect");return}
-  const full=pad(stamp.getUTCDate())+"."+pad(stamp.getUTCMonth()+1)+"."+stamp.getUTCFullYear()+", "+pad(stamp.getUTCHours())+":"+pad(stamp.getUTCMinutes());
-  $("trip-deadline").textContent=t(Date.now()>=limit.getTime()?"deadlineClosed":"deadlineUntil")+full+t("deadlineZone");
+  return date&&time?deadline(date,"car",st.dir,time).getTime():NaN;
 }
+function syncSendAvailability(){
+  const limit=selectedDeadline();
+  $("send").disabled=!catalogLoaded||catalogBusy||saving||checkingDeadline||!Number.isFinite(limit)||Date.now()>=limit;
+}
+let deadlineAnnouncementKey="";
+function updateSelectedDeadline(){
+  const limit=selectedDeadline(),now=Date.now();
+  let state,text,absolute="";
+  if(catalogBusy){state="loading";text=t("catalogLoading");}
+  else if(!catalogLoaded){state="error";text=t("catalogError");}
+  else if(!Number.isFinite(limit)){state="select";text=t("deadlineSelect");}
+  else{
+    state=now>=limit?"closed":"open";
+    const stamp=new Date(limit+TZ*3600e3);
+    const full=pad(stamp.getUTCDate())+"."+pad(stamp.getUTCMonth()+1)+"."+stamp.getUTCFullYear()+", "+pad(stamp.getUTCHours())+":"+pad(stamp.getUTCMinutes());
+    absolute=t("countdownAbsolute")+full+t("countdownZone");
+    text=state==="closed"?t("countdownClosed"):t("countdownUntil")+RazvozkaDeadlineCountdown.formatRemaining(limit-now,lang);
+  }
+  $("deadline-countdown").textContent=text;
+  $("deadline-absolute").textContent=absolute;
+  const key=lang+"|"+state+"|"+limit;
+  if(key!==deadlineAnnouncementKey){
+    $("deadline-announcement").textContent=state==="open"?absolute:text+(absolute?". "+absolute:"");
+    deadlineAnnouncementKey=key;
+  }
+  syncSendAvailability();
+  return state==="open"?limit-now:0;
+}
+function renderSelectedDeadline(){deadlineCountdown.refresh();}
+
 function showParentPage(id){if(window.RazvozkaParentNavigation)window.RazvozkaParentNavigation.show(id)}
 function mark(){
  $("from-city").value=st.dir==="fri"?"shchuchinsk":"astana";$("to-city").value=toCity();
@@ -465,7 +500,7 @@ $("mPhone").oninput=e=>{e.target.value=maskPhone(e.target.value)};
 $("send").onclick=async()=>{
  if(saving||catalogBusy||checkingDeadline)return;
  if(!catalogLoaded)return msg(t("catalogError"),"err");
- checkingDeadline=true;try{readDeadlines(await rpc("trip_catalog",{}));renderSelectedDeadline();}catch(e){showParentPage("form");return msg(t("catalogError"),"err");}finally{checkingDeadline=false;}
+ checkingDeadline=true;syncSendAvailability();try{readDeadlines(await rpc("trip_catalog",{}));renderSelectedDeadline();}catch(e){catalogLoaded=false;showParentPage("form");return msg(t("catalogError"),"err");}finally{checkingDeadline=false;renderSelectedDeadline();}
  try{st.dir=RazvozkaTripCatalog.direction($("from-city").value,$("to-city").value);}catch(e){return msg(t("eCities"),"err");}
   const name=$("name").value.trim().replace(/\s+/g," "),phone=$("phone").value.trim(),pin=$("pin").value,date=$("date").value,time=$("time").value;
   if(name.split(" ").length<2)return msg(t("eName"),"err");
@@ -487,7 +522,7 @@ $("send").onclick=async()=>{
     if(editing)exitEdit();
     $("name").value="";$("mPhone").value=maskPhone(phone);$("mPin").value=pin;await loadMine();showParentPage("mine");
   }catch(e){msg(errText(e),"err");showParentPage("form")}
-  saving=false;$("send").disabled=!catalogLoaded;
+  saving=false;renderSelectedDeadline();
 };
 async function loadMine(){
   const p=digits($("mPhone").value),pin=$("mPin").value;
@@ -538,6 +573,7 @@ function renderMine(){
   });
 }
 const locationPicker=RazvozkaLocation.mount(document,()=>lang,CFG);
+const deadlineCountdown=RazvozkaDeadlineCountdown.mount(document,window,updateSelectedDeadline);
 mark();applyLang();fillDates();
 const catalogReady=loadCatalog();
 </script></body></html>
