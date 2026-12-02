@@ -87,6 +87,10 @@
   --tracking-section: -.02em;
   --tracking-kicker: .14em;
   --leading-page: 1.45;
+  --control-color-scheme: light;
+  --font-control: Arial, sans-serif;
+  --leading-control: normal;
+  --leading-description: 1.6;
   --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-display: 2.25rem;
   --text-display--line-height: 2.75rem;
@@ -117,6 +121,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --control-color-scheme: dark;
     --color-scene-overlay: var(--color-dark-scene-overlay);
     --color-primary: var(--color-dark-primary);
     --color-on-primary: var(--color-dark-on-primary);
@@ -151,20 +156,18 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--c:#fff;--t:#1c1f26;--m:#6b7280;--a:#1f6feb;--b:#d9dce2;--e:#c62828;--ok:#1b7f3b;--w:#fff4d6;--scene-overlay:rgba(245,246,248,.48)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14161a;--c:#1e2127;--t:#eceef2;--m:#9aa1ad;--a:#5b9dff;--b:#343942;--e:#ff6b6b;--ok:#4cc27a;--w:#3a3115;--scene-overlay:rgba(20,22,26,.62)}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-h2:not(:where(#info *)){font-size:17px;margin:0 0 10px}
-.card:not(:where(#info *)){background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin:12px 0}
-.card.due:not(:where(#info *)){background:var(--w);border-color:#e0b000}
-label{display:block;font-size:14px;color:var(--m);margin:12px 0 4px}
-select,input{width:100%;box-sizing:border-box;padding:11px;font-size:16px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
-.row{display:flex;gap:10px}.row>*{flex:1}
+h2:not(:where(#info *, #form, #form *)){font-size:17px;margin:0 0 10px}
+.card:not(:where(#info *, #form, #form *)){background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin:12px 0}
+.card.due:not(:where(#info *, #form, #form *)){background:var(--w);border-color:#e0b000}
+label:not(:where(#form label)){display:block;font-size:14px;color:var(--m);margin:12px 0 4px}
+select:not(:where(#form select)),input:not(:where(#form input)){width:100%;box-sizing:border-box;padding:11px;font-size:16px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t)}
+.row:not(:where(#form .row)){display:flex;gap:10px}.row:not(:where(#form .row))>*{flex:1}
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:11px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:8px;font-size:15px;cursor:pointer}
 .seg button.on{background:var(--a);color:#fff;border-color:var(--a)}
-.go{width:100%;margin-top:18px;padding:13px;font-size:16px;font-weight:600;border:0;border-radius:8px;background:var(--a);color:#fff;cursor:pointer}
-.go:disabled{opacity:.5}.m:not([data-i="sub"]){color:var(--m);font-size:14px}.err{color:var(--e);margin-top:10px}.ok{color:var(--ok);margin-top:10px}
-.price{margin-top:8px;font-weight:600}
-.ph{display:flex}.ph span{padding:11px 10px;border:1px solid var(--b);border-right:0;border-radius:8px 0 0 8px;background:var(--c);color:var(--m);font-size:16px}
-.ph input{flex:1;min-width:0;width:auto;border-radius:0 8px 8px 0}
-.sm{padding:8px 12px;font-size:14px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:8px;cursor:pointer;margin:8px 6px 0 0}
+.m:not([data-i="sub"]):not(:where(#form > .m)){color:var(--m);font-size:14px}
+.ph:not(:where(#form .ph)){display:flex}.ph:not(:where(#form .ph)) span{padding:11px 10px;border:1px solid var(--b);border-right:0;border-radius:8px 0 0 8px;background:var(--c);color:var(--m);font-size:16px}
+.ph:not(:where(#form .ph)) input{flex:1;min-width:0;width:auto;border-radius:0 8px 8px 0}
+.sm:not(:where(#catalog-refresh, #cancelEdit)){padding:8px 12px;font-size:14px;border:1px solid var(--b);background:var(--bg);color:var(--t);border-radius:8px;cursor:pointer;margin:8px 6px 0 0}
 .wrap{overflow-x:auto;margin-top:8px}table{border-collapse:collapse;font-size:13px;min-width:100%}
 th,td{border:1px solid var(--b);padding:5px 7px;text-align:left;white-space:nowrap}th{background:var(--bg)}
 main>p{padding:12px 16px;background:var(--c);border-radius:12px}
@@ -237,20 +240,20 @@ main>p a{color:var(--a)}
   </div>
 </section>
 
-<section class="card" id="form" data-parent-panel aria-labelledby="formTitle">
-<h2 id="formTitle" tabindex="-1"></h2>
-<p class="panel-description" data-i="formDescription"></p>
-<div class="row">
-<div><label for="from-city" data-i="lFromCity"></label><select id="from-city"><option value="shchuchinsk">Щучинск</option><option value="astana">Астана</option></select></div>
-<div><label for="to-city" data-i="lToCity"></label><select id="to-city"><option value="astana">Астана</option><option value="shchuchinsk">Щучинск</option></select></div>
+<section class="card m-0 py-[22px] px-[18px] border border-solid border-outline rounded-md3-16 bg-surface text-on-surface shadow-md3-1 min-[801px]:p-7 min-[801px]:rounded-md3-28" id="form" data-parent-panel aria-labelledby="formTitle">
+<h2 id="formTitle" tabindex="-1" class="mt-0 mx-0 mb-4 text-section-mobile tracking-section font-bold min-[801px]:text-title min-[801px]:leading-[1.25] focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"></h2>
+<p class="panel-description mt-0 mx-0 mb-[22px] text-on-surface-variant leading-description" data-i="formDescription"></p>
+<div class="row flex flex-wrap gap-4 [&>*]:min-w-0 [&>*]:flex-[1_1_140px]">
+<div><label for="from-city" data-i="lFromCity" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><select id="from-city" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"><option value="shchuchinsk">Щучинск</option><option value="astana">Астана</option></select></div>
+<div><label for="to-city" data-i="lToCity" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><select id="to-city" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"><option value="astana">Астана</option><option value="shchuchinsk">Щучинск</option></select></div>
 </div>
-<p id="catalog-status" class="m" role="status" aria-live="polite"></p><button type="button" id="catalog-refresh" class="sm" data-i="catalogRefresh"></button>
-<label for="date" data-i="lDate"></label><input id="date" type="date">
-<label for="time" data-i="lTime"></label><select id="time"></select>
-<p id="trip-deadline" class="parent-deadline" role="status" aria-live="polite"></p>
+<p id="catalog-status" class="m text-label leading-page font-normal text-on-surface-variant" role="status" aria-live="polite"></p><button type="button" id="catalog-refresh" class="sm py-2 px-3 mt-2 mr-[6px] mb-0 ml-0 min-w-11 min-h-11 font-control text-label leading-control font-normal border border-solid border-outline rounded-md3-8 bg-surface-container text-on-surface cursor-pointer hover:bg-primary-container hover:text-on-primary-container disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" data-i="catalogRefresh"></button>
+<label for="date" data-i="lDate" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><input id="date" type="date" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]">
+<label for="time" data-i="lTime" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><select id="time" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"></select>
+<p id="trip-deadline" class="parent-deadline py-[14px] px-4 my-[18px] mx-0 border border-solid border-outline rounded-md3-12 bg-warning-container text-on-warning-container text-label font-semibold leading-description" role="status" aria-live="polite"></p>
 <div id="carBox">
-<label for="pt" data-i="lTo"></label>
-<select id="pt"></select>
+<label for="pt" data-i="lTo" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label>
+<select id="pt" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"></select>
 <div id="ownBox" hidden>
 <p class="m" data-i="locationHint"></p>
 <button type="button" id="location-load" class="sm" data-i="locationLoad"></button>
@@ -269,20 +272,20 @@ main>p a{color:var(--a)}
 </div>
 <p id="location-status" class="m" role="status" aria-live="polite"></p>
 <p id="location-value" class="location-value" role="status" aria-live="polite"></p>
-<label for="delivery-note" data-i="locationNote"></label><input id="delivery-note" maxlength="200" autocomplete="off">
+<label for="delivery-note" data-i="locationNote" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><input id="delivery-note" maxlength="200" autocomplete="off" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]">
 </div>
-<div class="price" id="price"></div>
+<div class="price mt-2 font-semibold text-on-surface" id="price"></div>
 </div>
-<label for="name" data-i="lName"></label><input id="name" autocomplete="off" data-ph="phName">
-<label for="num" data-i="lCls"></label>
-<label for="let" class="guide-sr-only" data-i="lClassLetter"></label>
-<div class="row"><select id="num"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select>
-<select id="let"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
-<label for="phone" data-i="lPhone"></label><div class="ph"><span>+7</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="(777) 111 22 33"></div>
-<label for="pin" data-i="lPin"></label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" data-ph="phPin"><div class="m" data-i="pinHint"></div>
-<button class="go" id="send"></button>
-<button class="sm" id="cancelEdit" hidden data-i="cancelEdit"></button>
-<div id="msg"></div>
+<label for="name" data-i="lName" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><input id="name" autocomplete="off" data-ph="phName" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]">
+<label for="num" data-i="lCls" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label>
+<label for="let" class="guide-sr-only sr-only mt-5" data-i="lClassLetter"></label>
+<div class="row flex flex-wrap gap-4 [&>*]:min-w-0 [&>*]:flex-[1_1_140px]"><select id="num" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select>
+<select id="let" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<label for="phone" data-i="lPhone" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><div class="ph flex"><span class="py-[11px] px-[10px] border border-r-0 border-solid border-outline rounded-l-md3-12 bg-surface text-on-surface-variant text-body leading-page font-normal">+7</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="(777) 111 22 33" class="min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px] flex-1 min-w-0 w-auto rounded-l-none rounded-r-md3-12"></div>
+<label for="pin" data-i="lPin" class="block text-label leading-page font-semibold text-on-surface mt-5 mx-0 mb-1"></label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" data-ph="phPin" class="w-full min-w-11 min-h-12 box-border p-[11px] font-control text-body leading-control font-normal [color-scheme:var(--control-color-scheme)] border border-solid border-outline rounded-md3-12 bg-surface-container text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]"><div class="m text-label leading-page font-normal text-on-surface-variant" data-i="pinHint"></div>
+<button class="go w-full mt-6 p-[13px] min-w-11 min-h-[50px] font-control text-body leading-control font-semibold border-0 rounded-md3-12 bg-linear-to-r/srgb from-gradient-start to-gradient-end text-on-gradient cursor-pointer hover:shadow-md3-2 disabled:bg-none disabled:bg-surface-container disabled:text-on-surface-variant disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" id="send"></button>
+<button class="sm py-2 px-3 mt-2 mr-[6px] mb-0 ml-0 min-w-11 min-h-11 font-control text-label leading-control font-normal border border-solid border-outline rounded-md3-8 bg-surface-container text-on-surface cursor-pointer hover:bg-primary-container hover:text-on-primary-container disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-secondary focus-visible:outline-offset-[3px]" id="cancelEdit" hidden data-i="cancelEdit"></button>
+<div id="msg" class="[&>.err]:mt-[10px] [&>.err]:text-error [&>.ok]:mt-[10px] [&>.ok]:text-success"></div>
 </section>
 
 <section class="card" id="mine" data-parent-panel aria-labelledby="mine-title">
