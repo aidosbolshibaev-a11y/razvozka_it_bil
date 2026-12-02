@@ -7,5 +7,5 @@
 .location-crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:bold 40px/1 system-ui;color:#b31528;text-shadow:0 0 3px white;pointer-events:none}
 .location-value{overflow-wrap:anywhere;font-weight:600}
 #location-confirm:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible:not(:where(.parent-sidebar *, .top *)){outline:3px solid var(--a);outline-offset:3px}
+:focus-visible:not(:where(.parent-sidebar *, .top *, #info *)){outline:3px solid var(--a);outline-offset:3px}
 button,input,select{min-height:44px;min-width:44px}
