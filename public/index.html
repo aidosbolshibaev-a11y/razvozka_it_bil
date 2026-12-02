@@ -7,7 +7,118 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
-@theme { }
+/* Токены шага 1: применяются к блокам на следующих шагах. */
+@theme static {
+  --color-primary: #42CEF5;
+  --color-dark-primary: #82DFFF;
+  --color-on-primary: #003543;
+  --color-dark-on-primary: #003543;
+  --color-primary-container: #C2EFFF;
+  --color-dark-primary-container: #004E61;
+  --color-on-primary-container: #003543;
+  --color-dark-on-primary-container: #C2EFFF;
+  --color-secondary: #46616B;
+  --color-dark-secondary: #AECBD6;
+  --color-on-secondary: #FFFFFF;
+  --color-dark-on-secondary: #18343E;
+  --color-surface: #F5FAFC;
+  --color-dark-surface: #10191D;
+  --color-surface-container: #E9F1F5;
+  --color-dark-surface-container: #1C262B;
+  --color-on-surface: #172126;
+  --color-dark-on-surface: #DCE5EA;
+  --color-on-surface-variant: #40545D;
+  --color-dark-on-surface-variant: #B8CAD3;
+  --color-outline: #647A84;
+  --color-dark-outline: #8DA4AE;
+  --color-error: #BA1A1A;
+  --color-dark-error: #FFB4AB;
+  --color-on-error: #FFFFFF;
+  --color-dark-on-error: #690005;
+  --color-error-container: #FFDAD6;
+  --color-dark-error-container: #93000A;
+  --color-on-error-container: #410002;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-success: #246534;
+  --color-dark-success: #8CD69A;
+  --color-on-success: #FFFFFF;
+  --color-dark-on-success: #003914;
+  --color-success-container: #B6F2BE;
+  --color-dark-success-container: #074F23;
+  --color-on-success-container: #002109;
+  --color-dark-on-success-container: #B6F2BE;
+  --color-warning: #755600;
+  --color-dark-warning: #EDC34A;
+  --color-on-warning: #FFFFFF;
+  --color-dark-on-warning: #3E2E00;
+  --color-warning-container: #FFE5A0;
+  --color-dark-warning-container: #594300;
+  --color-on-warning-container: #251A00;
+  --color-dark-on-warning-container: #FFE5A0;
+  --color-gradient-start: #42CEF5;
+  --color-dark-gradient-start: #42CEF5;
+  --color-gradient-end: #78E5CF;
+  --color-dark-gradient-end: #78E5CF;
+  --color-on-gradient: #003543;
+  --color-dark-on-gradient: #003543;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.75rem;
+  --text-display--font-weight: 400;
+  --text-headline: 2rem;
+  --text-headline--line-height: 2.5rem;
+  --text-headline--font-weight: 400;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2rem;
+  --text-title--font-weight: 500;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 500;
+  --radius-md3-4: 4px;
+  --radius-md3-8: 8px;
+  --radius-md3-12: 12px;
+  --radius-md3-16: 16px;
+  --radius-md3-28: 28px;
+  --shadow-md3-0: 0 0 0 0 transparent;
+  --shadow-md3-1: 0 1px 2px #0000004D, 0 1px 3px 1px #00000026;
+  --shadow-md3-2: 0 1px 2px #0000004D, 0 2px 6px 2px #00000026;
+  --shadow-md3-3: 0 1px 3px #0000004D, 0 4px 8px 3px #00000026;
+  --shadow-md3-4: 0 2px 3px #0000004D, 0 6px 10px 4px #00000026;
+  --shadow-md3-5: 0 4px 4px #0000004D, 0 8px 12px 6px #00000026;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-primary: var(--color-dark-primary);
+    --color-on-primary: var(--color-dark-on-primary);
+    --color-primary-container: var(--color-dark-primary-container);
+    --color-on-primary-container: var(--color-dark-on-primary-container);
+    --color-secondary: var(--color-dark-secondary);
+    --color-on-secondary: var(--color-dark-on-secondary);
+    --color-surface: var(--color-dark-surface);
+    --color-surface-container: var(--color-dark-surface-container);
+    --color-on-surface: var(--color-dark-on-surface);
+    --color-on-surface-variant: var(--color-dark-on-surface-variant);
+    --color-outline: var(--color-dark-outline);
+    --color-error: var(--color-dark-error);
+    --color-on-error: var(--color-dark-on-error);
+    --color-error-container: var(--color-dark-error-container);
+    --color-on-error-container: var(--color-dark-on-error-container);
+    --color-success: var(--color-dark-success);
+    --color-on-success: var(--color-dark-on-success);
+    --color-success-container: var(--color-dark-success-container);
+    --color-on-success-container: var(--color-dark-on-success-container);
+    --color-warning: var(--color-dark-warning);
+    --color-on-warning: var(--color-dark-on-warning);
+    --color-warning-container: var(--color-dark-warning-container);
+    --color-on-warning-container: var(--color-dark-on-warning-container);
+    --color-gradient-start: var(--color-dark-gradient-start);
+    --color-gradient-end: var(--color-dark-gradient-end);
+    --color-on-gradient: var(--color-dark-on-gradient);
+  }
+}
 </style>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6f8;--c:#fff;--t:#1c1f26;--m:#6b7280;--a:#1f6feb;--b:#d9dce2;--e:#c62828;--ok:#1b7f3b;--w:#fff4d6;--scene-overlay:rgba(245,246,248,.48)}
